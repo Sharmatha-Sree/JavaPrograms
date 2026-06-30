@@ -1,0 +1,31 @@
+import java.util.*;
+
+public class Main {
+    static boolean uniqueDigits(int num) {
+        boolean[] seen = new boolean[10];
+
+        while (num > 0) {
+            int digit = num % 10;
+            if (seen[digit]) {
+                return false;
+            }
+            seen[digit] = true;
+            num /= 10;
+        }
+
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int lower = sc.nextInt();
+        int upper = sc.nextInt();
+
+        for (int i = lower; i <= upper; i++) {
+            if (uniqueDigits(i)) {
+                System.out.print(i + " ");
+            }
+        }
+    }
+}
